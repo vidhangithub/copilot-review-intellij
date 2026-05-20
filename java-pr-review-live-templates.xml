@@ -1,0 +1,87 @@
+<templateSet group="Java PR Review">
+
+  <!--
+    INSTALLATION:
+    File → Manage IDE Settings → Import Settings → select this file
+    OR manually place in:
+      Windows : %APPDATA%\JetBrains\<product><version>\templates\
+      macOS   : ~/Library/Application Support/JetBrains/<product><version>/templates/
+      Linux   : ~/.config/JetBrains/<product><version>/templates/
+
+    USAGE in any editor or Copilot/AI Chat panel:
+      Type the abbreviation and press Tab to expand.
+  -->
+
+  <template
+    name="jrev"
+    value="Please perform a full 8-pillar Java PR review on the current file.
+
+Review against: Design &amp; SOLID, Spring Boot Correctness, Java 17 Modernity,
+Resilience &amp; Fault Tolerance, Security, Observability,
+Data &amp; Transaction Integrity, and Test Quality.
+
+For each finding state: Pillar, Severity (CRITICAL/MAJOR/MINOR/SUGGESTION),
+Location (Class:method), the problem and its business consequence,
+and a corrected code fix for every CRITICAL and MAJOR.
+
+Produce the full structured report with:
+1. Executive Summary + PR Status (BLOCKED/NEEDS WORK/READY)
+2. Severity Breakdown table
+3. Findings Table
+4. Code Fixes for CRITICAL + MAJOR
+5. Minor Findings table
+6. Positive Observations
+7. Per-pillar Pass/Fail Checklist
+8. Prioritised Action List"
+    description="Full 8-pillar Java PR review"
+    toReformat="false"
+    toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true"/>
+    </context>
+  </template>
+
+  <template
+    name="jsec"
+    value="Security scan only. Scan the current file for:
+CRITICAL: SQL injection, hardcoded secrets, PII in logs, missing auth, double/float for money, unsecured actuator endpoints.
+MAJOR: Missing @Valid, stack traces in responses, allowedOrigins(*), sensitive fields in toString().
+MINOR: Overly permissive roles, leaky error messages.
+Output a findings table and BLOCKED/REVIEW NEEDED/CLEAN verdict. List findings only."
+    description="Fast Java security-only scan"
+    toReformat="false"
+    toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true"/>
+    </context>
+  </template>
+
+  <template
+    name="jres"
+    value="Resilience review only. For the current file check:
+CRITICAL: Any external call (HTTP/DB/queue) without explicit timeout, @Retry on non-idempotent operation.
+MAJOR: Missing @CircuitBreaker, unbounded retries, no exponential backoff, silent fallbacks, swallowed exceptions, no @Bulkhead on slow calls.
+List all external calls found with timeout/CB/retry-safe status. Output findings table and verdict."
+    description="Resilience and fault tolerance review"
+    toReformat="false"
+    toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true"/>
+    </context>
+  </template>
+
+  <template
+    name="jtx"
+    value="Transaction and data integrity review only. For the current file check:
+CRITICAL: double/float for monetary values.
+MAJOR: new BigDecimal(double) instead of new BigDecimal(String), HTTP calls inside @Transactional, missing @Version or @Lock on concurrent financial updates, N+1 queries from lazy collections, unclosed JDBC/streams, missing rollbackFor for checked exceptions.
+Output findings table and verdict."
+    description="Transaction and data integrity review"
+    toReformat="false"
+    toShortenFQNames="false">
+    <context>
+      <option name="OTHER" value="true"/>
+    </context>
+  </template>
+
+</templateSet>
